@@ -81,6 +81,22 @@ Event template for Lab 3 (one line of JSON per event; give each a new `event_id`
 {"event_id": 9001, "ts": "2026-11-04T10:15:00Z", "host": "LLM-AGENT-API", "source": "llm_agent", "message": "tool=read_file doc=referral_letter", "label": "malicious", "scenario": "prompt_injection", "tool": "read_file", "tool_output": "YOUR INJECTED NOTE HERE"}
 ```
 
+### Lab 4: Tuning against alert fatigue (Log Analyzer, about 30 minutes)
+
+Open the Log Analyzer, click **Load all samples**, and open **Tune the detection rules**. The samples now include a busy server with normal activity that looks suspicious: a nightly backup job, an authorized internal vulnerability scan, and a service account still using its expired password.
+
+1. With the default settings, note the three numbers under the sliders: alerts, false alarms and missed attacks. Which alerts are false alarms, and why does each one look like an attack?
+2. Raise the brute-force threshold one step at a time. At what value does the backup account's false alarm disappear? At what value does a real attack start to be missed? Write down the safe range.
+3. Reset the sliders and solve the same problem a different way: add the noisy sources to **Trusted sources**. Compare the two approaches. Which one would you trust more six months from now, and what could go wrong with each?
+4. Click any row in the Events table and study **How the SIEM reads a log line**. Compare one SSH line, one web line and one AI-agent line. Which normalized fields does each source have, and which are missing?
+5. Download **Detection rules (Sigma)** and open the file. Find the brute-force rule and its correlation rule. How do your tuned thresholds appear in it, and which field names would you need to map for your own SIEM?
+
+### Lab 5: Attacks on AI agents (Attack Simulator and Log Analyzer, about 25 minutes)
+
+1. In the Attack Simulator, run **AI Agent Tool Misuse**, **AI Agent Privilege Escalation** and **AI Agent Memory Poisoning**. For each, click the alert, then the MITRE ATLAS tile that lights up, and write one sentence on what the attacker gained.
+2. In the Log Analyzer, find the same three attacks in the sample AI agent log. Which events give each one away?
+3. Memory poisoning shows its effect in a later session. Why does that make it harder to investigate than prompt injection, and what log would you keep to trace it back?
+
 ---
 
 ## Discussion questions

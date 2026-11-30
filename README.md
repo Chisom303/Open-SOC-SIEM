@@ -2,22 +2,26 @@
 
 **A zero-install security operations training platform for students and researchers.** Two browser tools, no installation:
 
-- **Attack Simulator** (`simulator.html`): watch six attacks unfold in a simulated SOC, including prompt injection against AI agents and federated learning poisoning, mapped to MITRE ATT&CK and ATLAS.
-- **Log Analyzer** (`analyzer.html`): upload real log files and get explained findings, with challenge mode and tunable rules for teaching.
+- **Attack Simulator** (`simulator.html`): watch nine attacks unfold in a simulated SOC, including prompt injection, tool misuse, privilege escalation and memory poisoning against AI agents, and federated learning poisoning, mapped to MITRE ATT&CK and ATLAS.
+- **Log Analyzer** (`analyzer.html`): upload real log files and get explained findings, with challenge mode, a tuning lab for alert fatigue, a normalization view, and Sigma rule export.
 
 It also includes a threat taxonomy for clinical AI agents, a synthetic labeled dataset, baseline detectors and ready-made teaching labs.
 
 > Formerly released as *Open-Clinic-SRA SIEM Demo* (v1.0.x).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24484803.svg)](https://doi.org/10.5281/zenodo.24484803)
-![version](https://img.shields.io/badge/version-2.2-green) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Chisom303/Open-SOC-SIEM/blob/main/notebooks/Open_SOC_SIEM_Lab.ipynb) ![version](https://img.shields.io/badge/version-2.3-green) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 > **Cite as:**
-> Alozie, C. (2026). *Open SOC SIEM: A zero-install security operations training platform with an attack simulator and log analyzer* (Version 2.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24484803
+> Alozie, C. (2026). *Open SOC SIEM: A zero-install security operations training platform with an attack simulator and log analyzer* (Version 2.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24484803
 >
 > BibTeX and other formats: use GitHub's **"Cite this repository"** button (generated from [`CITATION.cff`](CITATION.cff)).
 
 ![Open SOC SIEM Attack Simulator screenshot](docs/screenshot.png)
+
+## New in version 2.3
+
+Noisy sample logs that look suspicious but are normal, a tuning lab that counts false alarms and missed attacks, a normalization view, Sigma rule export, and three new attacks on AI agents (tool misuse, privilege escalation, memory poisoning). See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -29,7 +33,19 @@ It also includes a threat taxonomy for clinical AI agents, a synthetic labeled d
 
 **Log Analyzer:** open `analyzer.html` (live: `https://chisom303.github.io/Open-SOC-SIEM/analyzer.html`), then drop in your own log files or click **Load all samples**.
 
-That's it. Nothing to install. A downloaded copy runs fully offline. The hosted page counts anonymous visits and scenario clicks with [GoatCounter](https://www.goatcounter.com), a privacy-friendly analytics service; no simulated or exported data is sent anywhere.
+That's it. Nothing to install.
+
+### Use it without internet (rural and low-connectivity settings)
+
+Open SOC SIEM is built so that learners without internet access can still use it. Everything runs inside the browser, and the sample logs are built into the page, so the download (under 1 MB) needs no connection after it reaches a computer:
+
+1. Someone with internet access downloads the ZIP once from GitHub or Zenodo.
+2. Copy the folder to USB drives, SD cards, school lab computers, or a local network server (for example, a Raspberry Pi that broadcasts its own Wi-Fi).
+3. Open `index.html` in any browser. The Log Analyzer, students' own logs, instructor lab files, charts, reports and the Attack Simulator all work offline. Lab files and student answer files can be passed back and forth the same way.
+
+Offline, only the links to external pages (MITRE, GitHub) and the visit counter are unavailable, and the pages use the computer's own fonts.
+
+ The hosted page counts anonymous visits and scenario clicks with [GoatCounter](https://www.goatcounter.com), a privacy-friendly analytics service; no simulated or exported data is sent anywhere.
 
 To reproduce the dataset and the baseline results (Python 3.9+, standard library only):
 
@@ -43,15 +59,15 @@ python scripts/detect.py          # runs 5 baseline rules, prints precision/reca
 | Component | Path | What it's for |
 |---|---|---|
 | Homepage | `index.html` | Starting point with the two main paths: a sample investigation for learners and the lab builder for instructors |
-| Attack Simulator | `simulator.html` | Teaching, demos, tabletop exercises. Six scenarios, mapped to MITRE ATT&CK and MITRE ATLAS |
+| Attack Simulator | `simulator.html` | Teaching, demos, tabletop exercises. Nine scenarios, mapped to MITRE ATT&CK and MITRE ATLAS |
 | Threat taxonomy | [`docs/taxonomy.md`](docs/taxonomy.md) | Five attack classes against clinical AI agents, each with log sources, detection signals and clinical impact |
 | Synthetic labeled dataset | [`data/`](data/) | 340 events (51 malicious, 16 attack episodes), JSONL + CSV, with a [data card](data/DATA_CARD.md) |
 | Baseline detectors | `scripts/detect.py` | Five transparent rules and an evaluation harness, a starting point to compare against |
 | Event export | **⬇ Export events** button | Saves every log and alert from a demo session as JSONL |
 | Log Analyzer | [`analyzer.html`](analyzer.html) | Upload your own log files (Linux auth/syslog, Apache/Nginx, JSON lines, CSV). It flags brute force, web scanning, injection attempts, prompt injection and more, explains each finding with its MITRE technique, and charts the results. Download the report as HTML (printable to PDF) or Markdown, or the findings and events as CSV. Runs entirely in the browser. Instructors can add their own detection rules and build labs (see below). |
 | Sample logs | [`samples/`](samples/) | Practice files with planted attacks: `auth.log`, `access.log`, `agent.jsonl` |
-| Jupyter notebook | [`notebooks/Open_SOC_SIEM_Lab.ipynb`](notebooks/Open_SOC_SIEM_Lab.ipynb) | Step-by-step walkthrough: generates the dataset, runs the five baseline rules, scores them, and reproduces the failure analysis, with an explanation before every code cell |
-| Teaching materials | [`TEACHING.md`](TEACHING.md) | A 50-minute lecture plan, three hands-on labs, discussion questions, and an [instructor key](docs/INSTRUCTOR_KEY.md) |
+| Jupyter notebook | [`notebooks/Open_SOC_SIEM_Lab.ipynb`](notebooks/Open_SOC_SIEM_Lab.ipynb) | Step-by-step walkthrough: generates the dataset, runs the five baseline rules, scores them, and reproduces the failure analysis, with an explanation before every code cell. [Open in Colab](https://colab.research.google.com/github/Chisom303/Open-SOC-SIEM/blob/main/notebooks/Open_SOC_SIEM_Lab.ipynb) to run it without installing anything |
+| Teaching materials | [`TEACHING.md`](TEACHING.md) | A 50-minute lecture plan, five hands-on labs, discussion questions, and an [instructor key](docs/INSTRUCTOR_KEY.md) |
 
 ## For instructors: use your own logs
 
