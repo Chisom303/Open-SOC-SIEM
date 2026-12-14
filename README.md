@@ -9,13 +9,15 @@ It also includes a threat taxonomy for clinical AI agents, a synthetic labeled d
 
 > Formerly released as *Open-Clinic-SRA SIEM Demo* (v1.0.x).
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24690993.svg)](https://doi.org/10.5281/zenodo.24690993)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24433064.svg)](https://doi.org/10.5281/zenodo.24433064)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Chisom303/Open-SOC-SIEM/blob/main/notebooks/Open_SOC_SIEM_Lab.ipynb) ![version](https://img.shields.io/badge/version-2.4-green) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 > **Cite as:**
-> Alozie, C. (2026). *Open SOC SIEM: A zero-install security operations training platform with an attack simulator and log analyzer* (Version 2.4) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24690993
+> Alozie, C. (2026). *Open SOC SIEM: A zero-install security operations training platform with an attack simulator and log analyzer* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24433064
 >
 > BibTeX and other formats: use GitHub's **"Cite this repository"** button (generated from [`CITATION.cff`](CITATION.cff)).
+
+This DOI covers all versions and always opens the latest release. To cite one specific version, for example to reproduce reported results, use the version DOI shown on that release's Zenodo page.
 
 ![Open SOC SIEM Attack Simulator screenshot](docs/screenshot.png)
 

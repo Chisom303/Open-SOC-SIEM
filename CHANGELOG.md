@@ -11,6 +11,7 @@ More log sources, so learners can investigate the way a SOC does: across Windows
 - **Multi-source incident sample.** One intrusion recorded across four logs, from a malicious Word document to a cleared Security log, for students to rebuild as a timeline. New Lab 6 in the teaching guide, with answers in the instructor key.
 - **Tuning lab.** The busy-server sample adds a backup program that checks for updates every five minutes, a realistic beaconing false alarm. Trusted sources now accept domain names, and the port-scan and DNS rules respect them.
 - **Normalization view and Sigma export** cover the new fields (event code, process, parent process, command line, destination, DNS query) and the new rules. Sigma output: 38 rules, all parsed without errors by pySigma.
+- Citations now use the project DOI 10.5281/zenodo.24433064, which covers all versions and always opens the latest release, so the DOI no longer changes with each version.
 - The homepage, README and paper no longer mention USB drives; offline use is described as downloading the files once.
 - Built-in rule families: 16 to 30. Sample logs: 4 to 8 files (1,096 events). Teaching guide: new Lab 6.
 
