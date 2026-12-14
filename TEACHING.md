@@ -97,6 +97,30 @@ Open the Log Analyzer, click **Load all samples**, and open **Tune the detection
 2. In the Log Analyzer, find the same three attacks in the sample AI agent log. Which events give each one away?
 3. Memory poisoning shows its effect in a later session. Why does that make it harder to investigate than prompt injection, and what log would you keep to trace it back?
 
+### Lab 6: One intrusion, four log sources (Log Analyzer, about 40 minutes)
+
+Open the Log Analyzer and click **Multi-source incident**. It loads four logs from the same morning at a fictional company: Windows Security events, Sysmon events, a firewall log and a DNS log. Turn on **Challenge mode** first, so the findings stay hidden while you work.
+
+1. Search the Events table for `WINWORD`. What did Word start, and what file was the user reading at the time? Copy the encoded PowerShell text and decode it (Base64, then UTF-16). What did the command try to do?
+2. Rebuild the attack timeline. For each step, write the time, the host, the log source that recorded it and the MITRE ATT&CK technique: the malicious document, the download, the connection to the attacker's server, the password theft, the internal scan, the password guessing, the successful logon, the new administrator account, the new service and the cleared log.
+3. Which steps appear in more than one log? For example, the connection to 198.51.100.77 shows up in both Sysmon and the firewall. Why do analysts want the same event from two sources?
+4. The attacker cleared the Security log on FILESRV01 at the end. Which evidence would survive if that log had been the only copy, and why do SOCs forward logs to a central SIEM straight away?
+5. Reveal the findings. Which steps did the rules catch, and which did you find first? Two of the DNS findings come from timing and randomness rather than keywords. Why can those two not be exported as Sigma rules?
+6. Load all samples and open **Tune the detection rules**. One of the three false alarms is a regular DNS check-in by the backup server. Suppress it with **Trusted sources** using the domain name rather than the IP address, and explain which choice is safer.
+
+**To export your own Windows logs** for the Log Analyzer, run this in PowerShell as an administrator (change the log name to `Microsoft-Windows-Sysmon/Operational` for Sysmon):
+
+```powershell
+Get-WinEvent -FilterHashtable @{LogName='Security'; StartTime=(Get-Date).AddDays(-1)} -MaxEvents 5000 | ForEach-Object {
+  $x = [xml]$_.ToXml()
+  $o = [ordered]@{ TimeCreated = $_.TimeCreated.ToUniversalTime().ToString('o'); EventID = $_.Id; Channel = $_.LogName; Computer = $_.MachineName }
+  foreach ($d in $x.Event.EventData.Data) { if ($d.Name) { $o[$d.Name] = $d.'#text' } }
+  [pscustomobject]$o | ConvertTo-Json -Compress
+} | Set-Content security.jsonl -Encoding utf8
+```
+
+Use only logs from machines you own or are allowed to examine, and remember that Windows logs contain user names and IP addresses.
+
 ---
 
 ## Discussion questions

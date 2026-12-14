@@ -1,0 +1,53 @@
+Nov 20 01:55:00 web01 sshd[5100]: Accepted publickey for svc_backup from 10.0.0.60 port 42000 ssh2
+Nov 20 01:55:02 web01 sshd[5101]: pam_unix(sshd:session): session opened for user svc_backup by (uid=0)
+Nov 20 01:55:03 web01 rsync[5102]: backup job completed for svc_backup: 18422 files copied from /var/www (2.1 GB)
+Nov 20 02:05:03 web01 sshd[5103]: pam_unix(sshd:session): session closed for user svc_backup
+Nov 20 02:45:03 web01 sshd[5104]: Accepted publickey for svc_backup from 10.0.0.60 port 42001 ssh2
+Nov 20 02:45:05 web01 sshd[5105]: pam_unix(sshd:session): session opened for user svc_backup by (uid=0)
+Nov 20 02:45:06 web01 rsync[5106]: backup job completed for svc_backup: 18422 files copied from /var/www (2.1 GB)
+Nov 20 02:55:06 web01 sshd[5107]: pam_unix(sshd:session): session closed for user svc_backup
+Nov 20 03:35:06 web01 sshd[5108]: Accepted publickey for svc_backup from 10.0.0.60 port 42002 ssh2
+Nov 20 03:35:08 web01 sshd[5109]: pam_unix(sshd:session): session opened for user svc_backup by (uid=0)
+Nov 20 03:35:09 web01 rsync[5110]: backup job completed for svc_backup: 18422 files copied from /var/www (2.1 GB)
+Nov 20 03:45:09 web01 sshd[5111]: pam_unix(sshd:session): session closed for user svc_backup
+Nov 20 03:50:09 web01 CRON[5112]: (root) CMD (/usr/local/bin/logrotate.sh)
+Nov 20 03:52:09 web01 sudo[5113]: ops : TTY=pts/0 ; PWD=/home/ops ; USER=root ; COMMAND=/usr/bin/apt-get upgrade -y
+10.0.0.50 - - [20/Nov/2026:04:07:11 +0000] "GET /cgi-bin/printenv HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:13 +0000] "GET /examples/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:15 +0000] "GET /manager/html HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:17 +0000] "GET /test/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:19 +0000] "GET /old/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:21 +0000] "GET /backup/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:23 +0000] "GET /scripts/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:25 +0000] "GET /iisadmin/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:27 +0000] "GET /console/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:29 +0000] "GET /jmx-console/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:31 +0000] "GET /solr/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:33 +0000] "GET /actuator/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:35 +0000] "GET /v2/api-docs HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:37 +0000] "GET /status HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:39 +0000] "GET /info.php HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:41 +0000] "GET /install/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:43 +0000] "GET /setup/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:45 +0000] "GET /docs/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:47 +0000] "GET /demo/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+10.0.0.50 - - [20/Nov/2026:04:07:49 +0000] "GET /web-console/ HTTP/1.1" 404 153 "-" "Nessus/10.8 (authorized internal vulnerability scan)"
+Nov 20 04:33:01 web01 sshd[5114]: Failed password for svc_backup from 10.0.0.60 port 43000 ssh2
+Nov 20 04:33:13 web01 sshd[5115]: Failed password for svc_backup from 10.0.0.60 port 43001 ssh2
+Nov 20 04:33:27 web01 sshd[5116]: Failed password for svc_backup from 10.0.0.60 port 43002 ssh2
+Nov 20 04:33:40 web01 sshd[5117]: Failed password for svc_backup from 10.0.0.60 port 43003 ssh2
+Nov 20 04:33:53 web01 sshd[5118]: Failed password for svc_backup from 10.0.0.60 port 43004 ssh2
+Nov 20 04:34:05 web01 sshd[5119]: Failed password for svc_backup from 10.0.0.60 port 43005 ssh2
+Nov 20 04:34:10 web01 sshd[5120]: pam_unix(sshd:auth): password for user svc_backup has expired (password aged)
+Nov 20 04:39:10 web01 dnsmasq[5121]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 04:44:10 web01 dnsmasq[5122]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 04:49:10 web01 dnsmasq[5123]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 04:54:10 web01 dnsmasq[5124]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 04:59:10 web01 dnsmasq[5125]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 05:04:10 web01 dnsmasq[5126]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 05:09:10 web01 dnsmasq[5127]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 05:14:10 web01 dnsmasq[5128]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 05:19:10 web01 dnsmasq[5129]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 05:24:10 web01 dnsmasq[5130]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 05:29:10 web01 dnsmasq[5131]: query[A] updates.backup-vendor.example from 10.0.0.60
+Nov 20 05:34:10 web01 dnsmasq[5132]: query[A] updates.backup-vendor.example from 10.0.0.60

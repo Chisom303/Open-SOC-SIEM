@@ -10,14 +10,18 @@ It also includes a threat taxonomy for clinical AI agents, a synthetic labeled d
 > Formerly released as *Open-Clinic-SRA SIEM Demo* (v1.0.x).
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24690993.svg)](https://doi.org/10.5281/zenodo.24690993)
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Chisom303/Open-SOC-SIEM/blob/main/notebooks/Open_SOC_SIEM_Lab.ipynb) ![version](https://img.shields.io/badge/version-2.3-green) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Chisom303/Open-SOC-SIEM/blob/main/notebooks/Open_SOC_SIEM_Lab.ipynb) ![version](https://img.shields.io/badge/version-2.4-green) ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 
 > **Cite as:**
-> Alozie, C. (2026). *Open SOC SIEM: A zero-install security operations training platform with an attack simulator and log analyzer* (Version 2.3) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24690993
+> Alozie, C. (2026). *Open SOC SIEM: A zero-install security operations training platform with an attack simulator and log analyzer* (Version 2.4) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24690993
 >
 > BibTeX and other formats: use GitHub's **"Cite this repository"** button (generated from [`CITATION.cff`](CITATION.cff)).
 
 ![Open SOC SIEM Attack Simulator screenshot](docs/screenshot.png)
+
+## New in version 2.4
+
+More log sources: Windows Security and System events, Sysmon, firewall logs (UFW, iptables, pfSense, Windows Firewall) and DNS logs (dnsmasq, BIND, Zeek), with 14 new detection rules mapped to MITRE ATT&CK. A new multi-source incident sample follows one intrusion across four logs, from a malicious Word document to a cleared Security log, with a matching Lab 6. See [CHANGELOG.md](CHANGELOG.md).
 
 ## New in version 2.3
 
@@ -37,11 +41,11 @@ That's it. Nothing to install.
 
 ### Use it without internet (rural and low-connectivity settings)
 
-Open SOC SIEM is built so that learners without internet access can still use it. Everything runs inside the browser, and the sample logs are built into the page, so the download (under 1 MB) needs no connection after it reaches a computer:
+Open SOC SIEM is built so that learners without internet access can still use it. Everything runs inside the browser, and the sample logs are built into the page, so the download (under 1 MB) needs no connection once it is on a computer:
 
-1. Someone with internet access downloads the ZIP once from GitHub or Zenodo.
-2. Copy the folder to USB drives, SD cards, school lab computers, or a local network server (for example, a Raspberry Pi that broadcasts its own Wi-Fi).
-3. Open `index.html` in any browser. The Log Analyzer, students' own logs, instructor lab files, charts, reports and the Attack Simulator all work offline. Lab files and student answer files can be passed back and forth the same way.
+1. Download the ZIP once from GitHub or Zenodo.
+2. Unzip it on the computer that will run the labs.
+3. Open `index.html` in any browser. The Log Analyzer, students' own logs, instructor lab files, charts, reports and the Attack Simulator all work offline, and lab files and student answer files can be shared as ordinary files.
 
 Offline, only the links to external pages (MITRE, GitHub) and the visit counter are unavailable, and the pages use the computer's own fonts.
 
@@ -64,16 +68,16 @@ python scripts/detect.py          # runs 5 baseline rules, prints precision/reca
 | Synthetic labeled dataset | [`data/`](data/) | 340 events (51 malicious, 16 attack episodes), JSONL + CSV, with a [data card](data/DATA_CARD.md) |
 | Baseline detectors | `scripts/detect.py` | Five transparent rules and an evaluation harness, a starting point to compare against |
 | Event export | **⬇ Export events** button | Saves every log and alert from a demo session as JSONL |
-| Log Analyzer | [`analyzer.html`](analyzer.html) | Upload your own log files (Linux auth/syslog, Apache/Nginx, JSON lines, CSV). It flags brute force, web scanning, injection attempts, prompt injection and more, explains each finding with its MITRE technique, and charts the results. Download the report as HTML (printable to PDF) or Markdown, or the findings and events as CSV. Runs entirely in the browser. Instructors can add their own detection rules and build labs (see below). |
+| Log Analyzer | [`analyzer.html`](analyzer.html) | Upload your own log files (Linux auth/syslog, Apache/Nginx, Windows Security and Sysmon, firewall, DNS, JSON lines, CSV). It flags brute force, web scanning, injection attempts, prompt injection, malicious documents, credential theft, port scans, DNS tunneling and more, explains each finding with its MITRE technique, and charts the results. Download the report as HTML (printable to PDF) or Markdown, or the findings and events as CSV. Runs entirely in the browser. Instructors can add their own detection rules and build labs (see below). |
 | Sample logs | [`samples/`](samples/) | Practice files with planted attacks: `auth.log`, `access.log`, `agent.jsonl` |
 | Jupyter notebook | [`notebooks/Open_SOC_SIEM_Lab.ipynb`](notebooks/Open_SOC_SIEM_Lab.ipynb) | Step-by-step walkthrough: generates the dataset, runs the five baseline rules, scores them, and reproduces the failure analysis, with an explanation before every code cell. [Open in Colab](https://colab.research.google.com/github/Chisom303/Open-SOC-SIEM/blob/main/notebooks/Open_SOC_SIEM_Lab.ipynb) to run it without installing anything |
-| Teaching materials | [`TEACHING.md`](TEACHING.md) | A 50-minute lecture plan, five hands-on labs, discussion questions, and an [instructor key](docs/INSTRUCTOR_KEY.md) |
+| Teaching materials | [`TEACHING.md`](TEACHING.md) | A 50-minute lecture plan, six hands-on labs, discussion questions, and an [instructor key](docs/INSTRUCTOR_KEY.md) |
 
 ## For instructors: use your own logs
 
 The Log Analyzer works with any logs you load, and its **Instructor tools** panel (at the bottom of the page) turns them into class exercises:
 
-1. **Load your logs** (Linux syslog/`auth.log`, Apache/Nginx, JSON lines, or CSV, including Windows events exported to CSV).
+1. **Load your logs**: Linux syslog/`auth.log`, Apache/Nginx, Windows Security, System and Sysmon events (JSON lines or CSV; see Lab 6 in [TEACHING.md](TEACHING.md) for a PowerShell export command), firewall logs (UFW/iptables, pfSense, Windows Firewall `pfirewall.log`), DNS logs (dnsmasq, BIND query log, Zeek `dns.log`), other JSON lines, or CSV with a timestamp column.
 2. **Add custom detection rules** without coding: a *text match* (flag every line containing a word or pattern) or a *threshold* (flag N matching events from one IP or user within W seconds). Give each rule a severity, an optional MITRE technique and a plain-language explanation for students. Rules are saved in your browser.
 3. **Build a lab:** write questions with accepted answers, or click *Suggest questions from findings* to generate them, then **Download lab file**. Use *Preview as a student* to test it first.
 4. **Share the lab file** with students (LMS, email). They click **Open a lab file**, investigate with the findings hidden, check their answers with instant feedback, and **Download my answers** to submit.
